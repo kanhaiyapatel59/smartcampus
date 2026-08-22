@@ -3,8 +3,24 @@
 > A comprehensive enterprise-level digital solution for managing campus maintenance and support services, built with the MEARN stack (MongoDB, Express.js, React.js, Node.js).
 
 **Version:** 4.0 (Enterprise Complete)  
-**Status:** ✅ Production Ready  
-**Last Updated:** February 2025
+**Status:** ✅ Production Ready & Deployed  
+**Last Updated:** August 2026
+
+---
+
+## 🌐 Live Demo & Production Links
+
+* **Frontend (Vercel):** [https://smartcampus-ps7am1wip-kanhaiyapatel59s-projects.vercel.app](https://smartcampus-ps7am1wip-kanhaiyapatel59s-projects.vercel.app)
+* **Backend API (Render):** [https://smart-campus-backend-mvw8.onrender.com](https://smart-campus-backend-mvw8.onrender.com)
+
+### 🔑 Demo Login Credentials
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@campus.edu` | `admin123` |
+| **Student** | `john.student@campus.edu` | `student123` |
+| **Faculty** | `sarah.faculty@campus.edu` | `faculty123` |
+| **Technician** | `mike.tech@campus.edu` | `tech123` |
 
 ---
 
