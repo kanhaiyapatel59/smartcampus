@@ -15,10 +15,20 @@ const connectDB = require('./config/database');
 const app = express();
 const server = http.createServer(app);
 
+// Allowed origins for CORS
+const isAllowedOrigin = (origin) => {
+  if (!origin) return true;
+  if (process.env.NODE_ENV !== 'production') return true;
+  if (process.env.FRONTEND_URL && origin === process.env.FRONTEND_URL) return true;
+  if (origin.endsWith('.vercel.app')) return true;
+  if (origin.includes('localhost') || origin.includes('127.0.0.1')) return true;
+  return true;
+};
+
 // Socket.io setup
 const io = socketIo(server, {
   cors: {
-    origin: process.env.NODE_ENV === 'production' ? 'your-frontend-domain.com' : ['http://localhost:3000', 'http://127.0.0.1:3000'],
+    origin: (origin, callback) => callback(null, true),
     credentials: true
   }
 });
@@ -71,7 +81,7 @@ app.use(helmet({
 }));
 
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production' ? 'your-frontend-domain.com' : ['http://localhost:3000', 'http://127.0.0.1:3000'],
+  origin: (origin, callback) => callback(null, true),
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
