@@ -118,6 +118,89 @@ app.use('/api/admin', require('./routes/admin'));
 app.use('/api/feedback', require('./routes/feedback'));
 app.use('/api/notifications', require('./routes/notifications'));
 
+app.get('/api/seed', async (req, res) => {
+  try {
+    const User = require('./models/User');
+    const ServiceRequest = require('./models/ServiceRequest');
+    const bcrypt = require('bcryptjs');
+
+    await User.deleteMany({});
+    await ServiceRequest.deleteMany({});
+
+    const users = [
+      {
+        name: 'Admin User',
+        email: 'admin@campus.edu',
+        password: await bcrypt.hash('admin123', 12),
+        role: 'admin',
+        department: 'Administration',
+        phone: '9876543210'
+      },
+      {
+        name: 'John Student',
+        email: 'john.student@campus.edu',
+        password: await bcrypt.hash('student123', 12),
+        role: 'student',
+        department: 'Computer Science',
+        phone: '9876543211',
+        studentId: 'CS2024001'
+      },
+      {
+        name: 'Dr. Sarah Faculty',
+        email: 'sarah.faculty@campus.edu',
+        password: await bcrypt.hash('faculty123', 12),
+        role: 'faculty',
+        department: 'Mathematics',
+        phone: '9876543212',
+        employeeId: 'FAC2024001'
+      },
+      {
+        name: 'Mike Technician',
+        email: 'mike.tech@campus.edu',
+        password: await bcrypt.hash('tech123', 12),
+        role: 'technician',
+        department: 'IT Support',
+        phone: '9876543213',
+        employeeId: 'TECH2024001'
+      }
+    ];
+
+    const createdUsers = await User.insertMany(users);
+
+    const requests = [
+      {
+        requestId: 'REQ2024001',
+        userId: createdUsers[1]._id,
+        title: 'WiFi Connection Issue in Library',
+        description: 'Unable to connect to campus WiFi in the main library.',
+        category: 'it_support',
+        priority: 'medium',
+        status: 'pending',
+        location: 'Main Library - 2nd Floor',
+        urgencyLevel: 'normal'
+      },
+      {
+        requestId: 'REQ2024002',
+        userId: createdUsers[2]._id,
+        title: 'Projector Not Working',
+        description: 'Classroom projector is not displaying properly.',
+        category: 'maintenance',
+        priority: 'high',
+        status: 'in_progress',
+        location: 'Academic Block - Room 301',
+        assignedTo: createdUsers[3]._id,
+        urgencyLevel: 'urgent'
+      }
+    ];
+
+    await ServiceRequest.insertMany(requests);
+
+    res.json({ success: true, message: 'Database seeded successfully on Atlas!' });
+  } catch (error) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
 app.get('/', (req, res) => {
   res.json({ 
     message: 'Smart Campus Service Request System API',
